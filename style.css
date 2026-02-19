@@ -1,0 +1,292 @@
+/* PYRO ROCK Landing Page — Teal cinematic palette */
+
+:root{
+  --deep-void:#0A0D10;
+  --charcoal:#111B20;
+  --midnight-teal:#0F3A3F;
+  --dark-cyan:#1E6B70;
+  --aqua:#3FA6A3;
+  --pale:#9FD8D1;
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.70);
+  --stroke:rgba(159,216,209,.34);
+  --glow:rgba(63,166,163,.20);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  background: radial-gradient(1200px 700px at 50% 35%, rgba(30,107,112,.18), transparent 60%),
+              radial-gradient(900px 520px at 50% 78%, rgba(63,166,163,.14), transparent 55%),
+              linear-gradient(180deg, var(--deep-void), var(--charcoal));
+  color:var(--text);
+  font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  overflow-x:hidden;
+}
+
+.hero{
+  min-height:100%;
+  display:grid;
+  place-items:center;
+  padding:40px 16px;
+  position:relative;
+  isolation:isolate;
+}
+
+.bg{
+  position:absolute; inset:0;
+  background-image:
+    radial-gradient(900px 520px at 50% 70%, rgba(63,166,163,.20), transparent 55%),
+    url("pyro-rock-bg.png");
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.06) contrast(1.06);
+  transform: scale(1.02);
+  z-index:-3;
+}
+
+.vignette{
+  position:absolute; inset:-1px;
+  background:
+    radial-gradient(1200px 700px at 50% 40%, rgba(15,58,63,.18), transparent 60%),
+    radial-gradient(900px 520px at 50% 70%, rgba(10,13,16,.52), rgba(10,13,16,.80) 62%, rgba(10,13,16,.94));
+  z-index:-2;
+}
+
+.grain{
+  position:absolute; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity:.34;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.card{
+  width:min(920px, 92vw);
+  padding:28px 22px 22px;
+  border-radius:22px;
+  background: linear-gradient(180deg, rgba(17,27,32,.62), rgba(10,13,16,.54));
+  border: 1px solid var(--stroke);
+  box-shadow:
+    0 18px 70px rgba(0,0,0,.55),
+    0 0 0 1px rgba(63,166,163,.10) inset,
+    0 0 60px var(--glow);
+  backdrop-filter: blur(10px);
+}
+
+.top{ text-align:center; }
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(159,216,209,.28);
+  background:rgba(10,13,16,.34);
+  color:rgba(255,255,255,.84);
+  font-weight:700;
+  letter-spacing:.3px;
+}
+
+h1{
+  margin:14px 0 8px;
+  font-family:Cinzel, serif;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-size: clamp(34px, 6vw, 62px);
+  text-shadow: 0 10px 30px rgba(0,0,0,.55);
+}
+
+.subhead{
+  margin:0 auto;
+  max-width: 62ch;
+  font-size: clamp(16px, 2vw, 19px);
+  color:var(--muted);
+  line-height:1.45;
+}
+.muted2{
+  display:block;
+  margin-top:6px;
+  color: rgba(255,255,255,.66);
+}
+.accent{
+  color:var(--pale);
+  text-shadow: 0 0 18px rgba(63,166,163,.35);
+}
+
+.divider{
+  height:1px;
+  margin:18px auto 16px;
+  width:min(560px, 92%);
+  background: linear-gradient(90deg, transparent, rgba(159,216,209,.45), transparent);
+}
+
+.copy{ text-align:center; }
+.lead{
+  margin: 8px 0 6px;
+  font-size: clamp(18px, 2.2vw, 22px);
+}
+.callout{
+  margin: 0 auto;
+  max-width: 58ch;
+  color: rgba(255,255,255,.82);
+  font-weight: 700;
+  letter-spacing:.2px;
+  text-shadow: 0 0 20px rgba(63,166,163,.18);
+}
+
+.cta{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  align-items:center;
+  margin-top:18px;
+}
+
+.under{
+  margin:-4px 0 2px;
+  font-size: 13px;
+  color: rgba(255,255,255,.74);
+  letter-spacing: .2px;
+  text-align:center;
+}
+
+.tiny{
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: rgba(255,255,255,.66);
+  text-align:center;
+}
+
+.footer{
+  margin-top:18px;
+  padding-top:16px;
+  border-top:1px solid rgba(159,216,209,.20);
+  text-align:center;
+}
+
+.mantra{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(159,216,209,.28);
+  background: rgba(10,13,16,.26);
+  color: rgba(255,255,255,.86);
+  font-weight:900;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+}
+
+/* ===== PLAY BUTTON (YouTube) ===== */
+.yt-play-btn{
+  position: relative;
+  width:min(680px, 100%);
+  justify-content:center;
+  background: linear-gradient(145deg, #ff2a2a, #b80000);
+  color: #ffffff;
+  padding: 18px 48px;
+  border-radius: 60px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 22px rgba(255,40,40,0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: pulseGlow 2s infinite;
+  border: 2px solid rgba(255,255,255,.18);
+}
+
+.yt-play-btn:hover{
+  transform: scale(1.08);
+  box-shadow: 0 0 40px rgba(255,40,40,1);
+}
+
+.yt-play-btn span{ font-size: 24px; }
+
+.yt-play-btn::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes pulseGlow{
+  0% { box-shadow: 0 0 18px rgba(255,40,40,0.6); }
+  50% { box-shadow: 0 0 38px rgba(255,40,40,1); }
+  100% { box-shadow: 0 0 18px rgba(255,40,40,0.6); }
+}
+
+@keyframes shine{
+  0% { left: -150%; }
+  60% { left: 150%; }
+  100% { left: 150%; }
+}
+
+/* ===== SPOTIFY SAVE BUTTON ===== */
+.spotify-save-btn{
+  position: relative;
+  width:min(680px, 100%);
+  justify-content:center;
+  background: linear-gradient(145deg, #1db954, #0f7a33);
+  color: #ffffff;
+  padding: 18px 48px;
+  border-radius: 60px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 22px rgba(29,185,84,0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: pulseGlowGreen 2s infinite;
+  border: 2px solid rgba(255,255,255,.18);
+}
+
+.spotify-save-btn:hover{
+  transform: scale(1.08);
+  box-shadow: 0 0 40px rgba(29,185,84,1);
+}
+
+.spotify-save-btn span{ font-size: 22px; }
+
+.spotify-save-btn::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes pulseGlowGreen{
+  0% { box-shadow: 0 0 18px rgba(29,185,84,0.6); }
+  50% { box-shadow: 0 0 38px rgba(29,185,84,1); }
+  100% { box-shadow: 0 0 18px rgba(29,185,84,0.6); }
+}
+
+@media (max-width:520px){
+  .card{ padding:22px 16px 16px; }
+  .yt-play-btn, .spotify-save-btn{ padding:16px 18px; font-size:15.5px; }
+  .yt-play-btn span{ font-size:20px; }
+  .spotify-save-btn span{ font-size:18px; }
+  .under{ font-size:12px; }
+}
